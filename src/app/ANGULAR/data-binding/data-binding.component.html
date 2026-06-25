@@ -1,0 +1,53 @@
+<div class="toolbar-new">
+  <span>WELCOME TO DATA BINDING</span>
+  <div class="spacer"></div>
+  <button (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+  <div class="left-panel">
+    <h1>One Way DataBinding</h1>
+    <hr />
+    <h3>String Interpolation <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e64e25-3818-8008-b894-273e16ed2a58" target="_blank">CHAT GPT LINK</a></button></h3>
+    
+    
+    <h6>String Interpolation O/P = {{ title }}</h6>
+    <hr />
+
+    <h3>Property Binding [ ] <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e65063-06f8-8008-8615-c9ad069b97f3" target="_blank">CHAT GPT LINK</a></button></h3>
+    <h6>Property Binding O/P</h6>
+    <input type="text" [value]="propertTitle" size="50px" />
+    <hr />
+
+    <h3>Event Binding <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e65fab-17c4-8008-81ad-90d9d999e175" target="_blank">CHAT GPT LINK</a></button></h3>
+    <h6>Event Binding O/P = {{ sampleName }}</h6>
+    <button (click)="btnClick('THIS IS EVENT BINDING EXAPLE')">
+      Click Here To get O/P
+    </button>
+  </div>
+
+  <div class="right-panel">
+    <h1>Two Way Binding <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e66048-901c-8008-8cb1-7adb15f3f8ba" target="_blank">CHAT GPT LINK</a></button></h1>
+    <hr />
+    <input type="text" [(ngModel)]="name" placeholder="Enter Your Name" />
+    <select [(ngModel)]="subject">
+      <option value="" disabled selected>Please Select Course</option>
+      <option value="ANGULAR">ANGULAR</option>
+      <option value="JAVA">JAVA</option>
+      <option value="DOT NET">DOT NET</option>
+    </select><br /><br />
+    <h6>
+      Two Way Binding O/P
+      <table>
+        <tr>
+          <th>Name</th>
+          <th>Course</th>
+        </tr>
+        <tr>
+          <td>{{ name }}</td>
+          <td>{{ subject }}</td>
+        </tr>
+      </table>
+    </h6>
+  </div>
+</div>

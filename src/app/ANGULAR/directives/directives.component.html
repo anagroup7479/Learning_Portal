@@ -1,0 +1,75 @@
+<div class="toolbar-new">
+    <span>WELCOME TO ANGULAR DIRECTIVES TOPIC</span>
+    <div class="spacer"></div>
+    <button (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+    <div class="left-panel">
+        <h2>Structural Directive </h2>
+        <hr />
+        <span>*ngIf &nbsp;&nbsp; *ngFor &nbsp;&nbsp; *ngSwitch</span>
+        <h5 style="font-size: medium;">1. *ngIf (Conditional Rendering) <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e66048-901c-8008-8cb1-7adb15f3f8ba" target="_blank">CHAT GPT LINK</a></button> </h5>
+        <div *ngIf="isLoading">
+            <p>Data is Loading....</p>
+        </div>
+        <div *ngIf="!isLoading">
+            <p>Data loaded successfully!</p>
+        </div><br>
+
+        <h5 style="font-size: medium;">2.*ngFor (Looping Over Items) <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e664ea-26b8-8008-8b27-43de838ecce2" target="_blank">CHAT GPT LINK</a></button></h5>
+        <h6>Vehicle List</h6>
+        <ul>
+            <li *ngFor="let Vehicle of vehicles; let i=index">
+                {{i + 1 }} {{ Vehicle.name}} ({{ Vehicle.type}})
+            </li>
+        </ul>
+
+        <h5 style="font-size: medium;">3. *ngSwitch (Multiple Conditions) <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e66557-64ec-8008-b4d5-87ba5251ee77" target="_blank">CHAT GPT LINK</a></button></h5>
+        <div [ngSwitch]="role">
+            <p *ngSwitchCase="'admin'">Welcome, Admin!</p>
+            <p *ngSwitchCase="'user'">Welcome, User!</p>
+            <p *ngSwitchDefault>Unknown Role</p>
+        </div><br>
+        <img src="assets/images/ngSwitch.png" alt="gSwitch" width="300" height="100">
+    </div>
+
+    <div class="middel-panel">
+        <h2>Attribute Directivess</h2>
+        <hr>
+        <h6>[ngClass] &nbsp; [ngStyle] &nbsp; [hidden] &nbsp; [disabled] </h6>
+        <h5 style="font-size: small;">1. [ ngClass ] Dynamically adds/removes CSS classes <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e665bd-7374-8008-b08f-0eeef7d0eab1" target="_blank">CHAT GPT LINK</a></button></h5><br>
+        <button (click)="toggleStatus()" [ngClass]="{'btn-primary': isActive, 'btn-secondary': !isActive}">
+            Click to Toggle
+        </button><br>
+        <span>Click On Button Change Button Color</span><br>
+        <hr>
+
+        <h5 style="font-size: small;">2. [ngStyle] Dynamically applies inline styles <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e66612-0e8c-8008-b23e-b4f046f57653" target="_blank">CHAT GPT LINK</a></button></h5>
+        <span>Click On Button Change Button Color & Status</span><br>
+        <button (click)="toggleColor()"
+            [ngStyle]="{ 'background-color': isActiveNew ? 'green' : 'red', 'color': 'white', 'padding': '10px', 'border': 'none', 'cursor': 'pointer' }">
+            Click Me
+        </button>
+        <p>Status: <strong>{{ isActiveNew ? 'Active (Green)' : 'Inactive (red)' }}</strong></p>
+        <hr>
+
+        <h5 style="font-size: small;">3. [hidden] Hides an element based on a condition <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e6665a-6f7c-8008-90fe-93b2b1590779" target="_blank">CHAT GPT LINK</a></button></h5>
+        <div [hidden]="isHidden">This content will be hidden To Click on button.</div>
+        <button (click)="toggle()">Toggle Content</button>
+        <hr>
+
+        <h5 style="font-size: small;">4. [disabled] Disables an element dynamically <br><br><button class="button-chatgpt"><a href="https://chatgpt.com/share/67e66691-7360-8008-a117-e7ac6be2b13d" target="_blank">CHAT GPT LINK</a></button></h5>
+        <input type="text" [disabled]="isDisabled" placeholder="Enter Your Name" /><br><br>
+        <button (click)="toggleDisable()">Toggle</button>
+        <p>Status: <strong>{{ isDisabled ? 'Disabled' : 'Enabled' }}</strong></p>
+        <span> If isDisabled is true, the input is disabled.<br>
+            If isDisabled is false, the input is enabled.</span>
+    </div>
+
+    <div class="right-panel">
+        <h2>Component Directives</h2>
+        <hr>
+
+    </div>
+</div>

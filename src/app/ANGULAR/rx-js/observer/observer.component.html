@@ -1,0 +1,84 @@
+<div class="toolbar-new">
+    <span>WELCOME TO RxJs Observer TOPIC</span>
+    <div class="spacer"></div>
+    <button (click)="onBack()">Back</button>
+</div>
+
+
+<div class="container">
+    <div class="left-panel">
+        <h2>RxJs Observer
+            <button class="btn" (click)="openPdf()">OPEN NOTS PDF</button>
+            <button class="btn1" (click)="openVideo()">OPEN YOUTUBE VIDEO</button>
+            <button class="chat-gpt-btn">
+                <a href="https://chatgpt.com/share/69a7f14e-faac-8005-9b25-3fa0f560a0a7" target="_blank">CHATGPT
+                    LINK</a>
+            </button>
+        </h2>
+
+        <!-- ================= PDF MODAL ================= -->
+        <div class="pdf-modal" *ngIf="showPdfModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 style="color: white; font-size: larger;">RxJs Observer PDF Notes</h3>
+                    <button (click)="closePdf()">CLOSE</button>
+                </div>
+
+                <div class="modal-body">
+                    <iframe [src]="pdfUrl" width="100%" height="600px" style="border:none;">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- YouTube Video Modal -->
+        <div class="pdf-modal" *ngIf="showVideoModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 style="color: white">Observable YouTube Video</h3>
+
+                    <button (click)="closeVideo()">Close</button>
+                </div>
+
+                <div class="modal-body">
+                    <iframe width="100%" height="500" [src]="videoUrl" frameborder="0"
+                        allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture;"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <h4>What is Observer?</h4>
+        <h5>
+            In RxJS, an Observer is an object that receives values from an Observable. <br>
+            👉 Simple Definition : Observer = The one who listens to data.
+        </h5>
+
+        <div class="example-container">
+            <div class="example-left-panel">
+                <h6 style="font-size: large">Simple Example (Basic Observer)</h6>
+                <button class="start-btn" (click)="startObservable()">START</button>
+                <p>{{ message }}</p>
+            </div>
+
+            <div class="example-right-panel">
+                <h6 style="font-size: large">
+                    Error Handling Example
+                </h6>
+                <button class="start-btn" (click)="startObservable1()">START</button>
+                <p>{{ result }}</p>
+            </div>
+        </div>
+
+        <div class="example-container">
+            <div class="example-Full-panel">
+                <h6 style="font-size: large">
+                    Real-Time Interval Example (Advanced)
+                </h6>
+                <button class="start-btn" (click)="startTimer()">START TIMER</button>
+                <h3>{{ counter }}</h3>
+            </div>
+        </div>
+    </div>
+</div>

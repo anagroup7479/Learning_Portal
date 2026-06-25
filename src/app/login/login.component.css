@@ -1,0 +1,14 @@
+.card {
+    all: unset;
+    border-radius: 4px;
+    border: 1px solid #2658d7; 
+    background-color: #6e78cd;
+    height: 20px;
+    width: 200px;
+    padding: 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease-in-out;
+  }

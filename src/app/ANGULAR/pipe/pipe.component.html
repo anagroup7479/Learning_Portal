@@ -1,0 +1,108 @@
+<div class="toolbar-new">
+  <span>WELCOME TO PIPES TOPIC</span>
+  <div class="spacer"></div>
+  <button (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+  <div class="left-panel">
+    <div>
+      <h2>Angular Deafult Pipes Examples</h2>
+      <hr />
+      <div>
+        <h4>
+          Date Pipe Examples
+          <button class="button-chatgpt">
+            <a
+              href="https://chatgpt.com/share/67e66909-cd20-8008-b462-421c0e8495b9"
+              target="_blank"
+              >CHAT GPT LINK</a
+            >
+          </button>
+        </h4>
+
+        <h5>Default Date</h5>
+        <p>{{ today }}</p>
+
+        <h5>Full Date</h5>
+        <p>{{ today | date : "fullDate" }}</p>
+
+        <h5>Short Date</h5>
+        <p>{{ today | date : "shortDate" }}</p>
+
+        <h5>Medium Date</h5>
+        <p>{{ today | date : "mediumDate" }}</p>
+
+        <h5>Long Date</h5>
+        <p>{{ today | date : "longDate" }}</p>
+
+        <h5>Custom Date Formats</h5>
+        <p>DD/MM/YYYY: {{ today | date : "dd/MM/yyyy" }}</p>
+        <p>MM-DD-YYYY: {{ today | date : "MM-dd-yyyy" }}</p>
+        <p>YYYY/MM/DD HH:mm:ss: {{ today | date : "yyyy/MM/dd HH:mm:ss" }}</p>
+        <p>Full Time Format: {{ today | date : "hh:mm:ss a" }}</p>
+      </div>
+      <hr />
+
+      <h5>UpperCase & LowerCase Pipe</h5>
+      <p>Uppercase: {{ "angular pipes" | uppercase }}</p>
+      <p>Lowercase: {{ "ANGULAR PIPES" | lowercase }}</p>
+      <hr />
+
+      <h5>TitleCase Pipe</h5>
+      <p>{{ "angular pipes tutorial" | titlecase }}</p>
+      <hr />
+
+      <h5>Currency Pipe</h5>
+      <p>Price: {{ 1000 | currency : "USD" }}</p>
+      <hr />
+
+      <h5>Decimal Pipe</h5>
+      <p>Decimal Format: {{ 3.14159 | number : "1.2-3" }}</p>
+      <hr />
+
+      <h5>Percent Pipe</h5>
+      <p>Discount: {{ 0.25 | percent }}</p>
+      <hr />
+
+      <h5>Slice Pipe</h5>
+      <h6>string - "Angular Pipes"</h6>
+      <p>Slice from string: {{ "Angular Pipes" | slice : 0 : 7 }}</p>
+
+      <h6>array - ['Apple', 'Banana', 'Cherry', 'Date']</h6>
+      <p>Slice from array: {{ items | slice : 1 : 3 }}</p>
+      <hr />
+
+      <h5>JSON Pipe</h5>
+      <p>{{ user | json }}</p>
+      <hr />
+
+      <h5>Async Pipe (Observable)</h5>
+      <p>Data: {{ data$ | async }}</p>
+      <hr />
+
+      <h5>KeyValue Pipe</h5>
+      <ol>
+        <li *ngFor="let item of user | keyvalue">
+          {{ item.key }}: {{ item.value }}
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <h2>Angular Custom Pipes Examples</h2>
+    <hr />
+    <h5>
+      Custom Pipe (Filter Pipe)
+      <button class="button-chatgpt">
+        <a
+          href="https://chatgpt.com/share/67e669eb-2f68-8008-a013-27fe2c229ad1"
+          target="_blank"
+          >CHAT GPT LINK</a
+        >
+      </button>
+    </h5>
+    
+  </div>
+</div>

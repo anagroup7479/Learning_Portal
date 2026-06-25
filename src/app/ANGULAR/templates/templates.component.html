@@ -1,0 +1,42 @@
+<div class="toolbar-new">
+    <span>WELCOME TO NG-TEMPLATE TOPIC</span>
+    <div class="spacer"></div>
+    <button (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+    <div class="left-panel">
+        <div>
+            <h2>Angular ng-template Examples <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e667ca-f584-8008-8541-0f3d91ad91f8" target="_blank">CHAT GPT LINK</a></button></h2>
+            <hr />
+            <h6>ng-template directive is used to define a template that can be used to render dynamic content.<br><br>
+                <h5>What is ng-template?</h5>
+                ng-template is a directive that allows you to define a template that can be used to render
+                dynamic content.<br>
+                The template is defined using HTML and can include Angular bindings, directives, and
+                components.
+            </h6><hr>
+            <h6>Example 1  </h6>
+            <div *ngIf="show">
+                <ng-container *ngTemplateOutlet="myTemplate"></ng-container>
+            </div>
+            <ng-template #myTemplate>
+                <p>This is a dynamic template!</p>
+            </ng-template>
+            <button (click)="showTemplate()">Show Template</button>
+        </div><br>
+        <span>In this example, we define a template using ng-template and give it a reference using the #
+            symbol. We then use the ngTemplateOutlet directive to render the template when the button
+            is clicked.</span>
+        <hr>
+
+        <h6>Example 2  </h6>
+        <ng-template #loginTemplate>
+            <p>Please log in to continue.</p>
+        </ng-template>
+        <div *ngIf="isLoggedIn; else loginTemplate">
+            <p>Welcome, user! 🎉</p>
+        </div>
+        <button (click)="isLoggedIn = !isLoggedIn">Toggle Login</button>
+    </div>
+</div>

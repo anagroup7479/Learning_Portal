@@ -1,0 +1,32 @@
+<div class="row">
+    <div class="col-lg-5 mx-auto mt-5">
+        <div class="border m-3 p-4">
+            <h2 style="text-align: center;">LOGIN FORM</h2>
+            <form [formGroup]="formData" (ngSubmit)="onFormSubmit(formData.value)">
+                <div class="pt-2">
+                    <label for="">Email</label>
+                    <input type="text" class="form-control" formControlName="email" placeholder="Enter Email">
+                    <div *ngIf="formData.get('email')?.touched && formData.get('email')?.invalid" class="text-danger">
+                        <small *ngIf="formData.get('email')?.errors?.['required']">Email is required</small>
+                        <small *ngIf="formData.get('email')?.errors?.['email']">Enter a valid email</small>
+                    </div>
+                </div>
+
+                <div class="pt-2">
+                    <label for="">Password</label>
+                    <input type="password" class="form-control" formControlName="password" placeholder="Enter Password">
+                    <div *ngIf="formData.get('password')?.touched && formData.get('password')?.invalid" class="text-danger">
+                        <small *ngIf="formData.get('password')?.errors?.['required']">Password is required</small>
+                        <small *ngIf="formData.get('password')?.errors?.['minlength']">Password must be at least 6 characters</small>
+                    </div>
+                </div>
+
+                <div class="pt-4 text-center">
+                    <button type="submit" class="btn btn-primary" [disabled]="formData.invalid">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- <router-outlet></router-outlet> -->

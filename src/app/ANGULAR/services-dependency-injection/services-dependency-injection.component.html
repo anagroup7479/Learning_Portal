@@ -1,0 +1,43 @@
+<div class="toolbar-new">
+    <span>WELCOME TO SERVICES & DEPENDENCY INJECTION TOPIC</span>
+    <div class="spacer"></div>
+    <button (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+    <div class="left-panel">
+        <h2>
+            Services & Dependency Injection
+            <button (click)="openPdf()">Open PDF</button>
+        </h2>
+
+        <!-- Modal for PDF display -->
+        <div class="pdf-modal" *ngIf="showPdfModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Services & Dependency Injection PDF</h3>
+                    <button class="close-btn" (click)="closePdf()">×</button>
+                </div>
+                <div class="modal-body">
+                    <button (click)="onPdfBack()">Back</button>
+                    <iframe [src]="pdfUrl" width="100%" height="600px" frameborder="0">
+                    </iframe>
+                    <div class="pdf-actions">
+                        <a [href]="pdfPath" download="Services & Dependency Injection.pdf">
+                            <button>Download PDF</button>
+                        </a>
+                        <button (click)="closePdf()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-container">
+            <iframe width="80%" height="400" style="display: flex" src="https://www.youtube.com/embed/HkkG8L2kbC0"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+</div>

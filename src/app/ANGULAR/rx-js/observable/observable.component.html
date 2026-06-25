@@ -1,0 +1,102 @@
+<div class="toolbar-new">
+    <span>WELCOME TO RxJs Observable TOPIC</span>
+    <div class="spacer"></div>
+    <button (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+    <div class="left-panel">
+        <h2>
+            RxJs Observable
+            <button class="btn" (click)="openPdf()">OPEN NOTS PDF</button>
+            <button class="btn1" (click)="openVideo()">OPEN YOUTUBE VIDEO</button>
+            <button class="chat-gpt-btn"><a href="https://chatgpt.com/share/69a7d264-23e0-8005-be52-8cb239f1e5e6" target="_blank">CHATGPT LINK</a></button>
+        </h2>
+
+        <!-- Modal for PDF display -->
+        <div class="pdf-modal" *ngIf="showPdfModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Observable PDF</h3>
+                </div>
+                <div class="modal-body">
+                    <button class="btn2" (click)="onClose()">CLOSE</button>
+                    <iframe [src]="pdfUrl" width="100%" height="600px" frameborder="0">
+                    </iframe>
+                    <div class="pdf-actions">
+                        <a [href]="pdfPath" download="Observable.pdf">
+                            <button>Download PDF</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- YouTube Video Modal -->
+        <div class="pdf-modal" *ngIf="showVideoModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 style="color: white">Observable YouTube Video</h3>
+
+                    <button (click)="closeVideo()">Close</button>
+                </div>
+
+                <div class="modal-body">
+                    <iframe width="100%" height="500" [src]="youtubeUrl" frameborder="0" allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            " allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <h4>What is Observable?</h4>
+        <h5>
+            An Observable is a stream of data that emits values over time. <br />
+            It can emit : Single value, Multiple values, Error, Complete signal
+        </h5>
+
+        <div class="example-container">
+            <div class="example-left-panel">
+                <h6 style="font-size: large">Simple Observable Example</h6>
+                <ul>
+                    <li *ngFor="let msg of message">
+                        {{ msg }}
+                    </li>
+                </ul>
+            </div>
+
+            <div class="example-right-panel">
+                <h6 style="font-size: large">
+                    INTERMEDIATE LEVEL – Interval + Unsubscribe
+                </h6>
+                <h6>Interval Observable (1 second)</h6>
+                <div *ngFor="let count of counter">
+                    {{ count }}
+                </div>
+            </div>
+        </div>
+
+        <div class="example-container">
+            <div class="example-Full-panel">
+            <h6 style="font-size: large">
+                ADVANCED LEVEL – Search with Debounce (Real Project Example)
+            </h6>
+            <h6>Search with Debounce</h6>
+
+            <input type="text" [formControl]="searchControl" placeholder="Search Employee Name..." />
+
+            <ul>
+                <li *ngFor="let user of results">
+                    {{ user }}
+                </li>
+            </ul>
+            </div>
+        </div>
+    </div>
+</div>

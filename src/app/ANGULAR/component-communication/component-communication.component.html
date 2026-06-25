@@ -1,0 +1,97 @@
+<div class="toolbar-new">
+  <span>ANGULAR COMPONENT LIFYCYCLE</span>
+  <div class="spacer"></div>
+  <button class="back-btn" (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+  <div class="left-panel">
+    <h5>
+      ANGULAR COMPONENT LIFYCYCLE
+      <button class="button-chatgpt">
+        <a href="https://chatgpt.com/share/6942619a-c1d0-8008-ba5f-9f9dd8a0c377" target="_blank">CHAT GPT LINK</a>
+      </button>
+    </h5>
+    <hr />
+    <h6>
+      1. Constructor <br />
+      2. ngOnInit <br />
+      3. ngDoCheck <br />
+      4. ngAfterContentInit <br />
+      5. ngAfterContentChecked <br />
+      6. ngAfterViewInit <br />
+      7. ngAfterViewChecked <br />
+      8. ngOnDestroy <br />
+    </h6>
+    <hr />
+
+    <h4>Constructor</h4>
+    <h6>
+      * Why : The constructor is used to initialize the component's properties and dependencies. <br />
+      * Where : The constructor is called when the component is created. <br />
+      * Use cases : Initializing properties and dependencies. Setting up services and dependencies. <br />
+      * Example :- constructor( private userService: UserService,private route:
+      ActivatedRoute )
+    </h6>
+
+    <h4>ngOnInit</h4>
+    <h6>
+      * Why: The ngOnInit method is used to perform any necessary initialization after the component's properties have
+      been initialized. <br>
+      * Where: The ngOnInit method is called once, after the component's properties have been initialized. <br>
+      * Use cases: Initializing data and services. Setting up subscriptions and event listeners. <br />
+    </h6>
+    <!-- <img src="assets/images/ngOnit.png" alt="ngonit" width="800px" height="400px"> -->
+
+    <h4>ngDoCheck</h4>
+    <h6>
+      * Why: The ngDoCheck method is used to perform any necessary checks or updates during every change detection
+      cycle. <br>
+      * Where: The ngDoCheck method is called during every change detection cycle. <br>
+      * Use cases: Validating user input. Updating internal state <br>
+    </h6>
+
+    <h4>ngAfterContentInit</h4>
+    <h6>
+      * Why: The ngAfterContentInit method is used to perform any necessary initialization after the component's content
+      has been initialized. <br>
+      * Where: The ngAfterContentInit method is called after the component's content has been initialized. <br>
+      * Use cases: Initializing content-related data. Setting up content-related event listeners.
+    </h6>
+
+    <h4>ngAfterViewInit</h4>
+    <h6>
+      * Why: The ngAfterViewInit method is used to perform any necessary initialization after the component's view has
+      been initialized. <br>
+      * Where: The ngAfterViewInit method is called after the component's view has been initialized. <br>
+      * Use cases: Initializing view-related data. Setting up view-related event listeners.
+    </h6>
+
+    <h4>ngAfterViewChecked</h4>
+    <h6>
+      * Why: The ngAfterViewChecked method is used to perform any necessary checks or updates after the component's view
+      has been checked. <br>
+      * Where: The ngAfterViewChecked method is called after the component's view has been checked. <br>
+      * Use cases: Validating view-related data. Updating view-related internal state.
+    </h6>
+
+    <h4>ngOnDestroy</h4>
+    <h6>
+      * Why: The ngOnDestroy method is used to perform any necessary cleanup before the component is destroyed. <br>
+      * Where: The ngOnDestroy method is called just before the component is destroyed. <br>
+      * Use cases: Unsubscribing from services and event listeners. Releasing resources and memory.
+    </h6>
+  </div>
+
+  <div class="right-panel">
+    <h5>COMPONENT LIFYCYCLE EXAMPLE </h5>
+    <h6>Open Console and check Output</h6><hr />
+    <h2>Parent Component</h2><hr>
+    <button (click)="changeName()">Change Name</button><br><br>
+    <button (click)="show = !show">Destroy Component</button>
+    <h2>Profile Component</h2><hr>
+    <app-profile *ngIf="show" [name]="userName">
+      <p>Projected Content from Parent</p>
+    </app-profile>
+  </div>
+</div>

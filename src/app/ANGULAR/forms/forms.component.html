@@ -1,0 +1,104 @@
+<div class="toolbar-new">
+    <span>WELCOME TO FORMS TOPIC</span>
+    <div class="spacer"></div>
+    <button (click)="onBack()">Back</button>
+</div>
+
+<div class="container">
+    <div class="left-panel">
+        <!-- <div> -->
+        <h2>Template-driven Forms
+            <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e66ad4-9fe8-8008-8537-fd562aa6da4f"
+                    target="_blank">CHAT GPT LINK</a></button>
+        </h2>
+        <hr />
+        <!-- <h2>User Registration Form</h2> -->
+        <form #userForm="ngForm" (ngSubmit)="onSubmit()" class="form">
+            <!-- Name Field -->
+            <label>Name</label>
+            <input type="text" name="name" [(ngModel)]="user.name" required minlength="3" #name="ngModel"
+                placeholder="Enter Your Name" />
+            <div *ngIf="name.invalid && name.touched" class="error-message">
+                <small *ngIf="name.errors?.['required']">Name is required.</small>
+                <small *ngIf="name.errors?.['minlength']">Name must be at least 3 characters.</small>
+            </div>
+
+            <!-- Email Field -->
+            <label>Email</label>
+            <input type="email" name="email" [(ngModel)]="user.email" required email #email="ngModel"
+                placeholder="Enter Your Email Id" />
+            <div *ngIf="email.invalid && email.touched" class="error-message">
+                <small *ngIf="email.errors?.['required']">Email is required.</small>
+                <small *ngIf="email.errors?.['email']">Invalid email format.</small>
+            </div>
+
+            <!-- Age Field -->
+            <label>Age</label>
+            <input type="number" name="age" [(ngModel)]="user.age" required min="18" max="60" #age="ngModel"
+                placeholder="Enter Your Age" />
+            <div *ngIf="age.invalid && age.touched" class="error-message">
+                <small *ngIf="age.errors?.['required']">Age is required.</small>
+                <small *ngIf="age.errors?.['min']">Age must be at least 18.</small>
+                <small *ngIf="age.errors?.['max']">Age must be below 60.</small>
+            </div>
+
+            <!-- Gender Field -->
+            <label>Gender</label>
+            <select name="gender" [(ngModel)]="user.gender" required #gender="ngModel">
+                <option value="" disabled>Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+            <div *ngIf="gender.invalid && gender.touched" class="error-message">
+                <small>Gender is required.</small>
+            </div>
+            <br /><br />
+            <div class="button-container">
+                <button type="submit" [disabled]="userForm.invalid" (click)="onSubmit()">
+                    Submit
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="right-panel">
+        <h2>Reactive Forms
+            <button class="button-chatgpt"><a href="https://chatgpt.com/share/67e66b08-0918-8008-8e1e-b11505e483c0"
+                    target="_blank">CHAT GPT LINK</a></button>
+        </h2>
+        <hr>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmitForm()" class="form">
+            <label>Email</label>
+            <input type="email" formControlName="email" placeholder="Enter EmailId" />
+            <div *ngIf="
+          loginForm.get('email')?.invalid && loginForm.get('email')?.touched
+        " class="error-message">
+                Email is required and must be valid.
+            </div><br><br>
+            <label>Password</label>
+            <input type="password" formControlName="password" placeholder="Enter Password" />
+            <div *ngIf="
+          loginForm.get('password')?.invalid &&
+          loginForm.get('password')?.touched
+        " class="error-message">
+                Password must be at least 6 characters long.
+            </div>
+            <br /><br />
+            <div class="button-container">
+                <button type="submit" [disabled]="loginForm.invalid">Submit</button>
+            </div>
+            <!-- <button type="submit" [disabled]="loginForm.invalid">Submit</button> -->
+        </form>
+
+        <!-- <table>
+            <tr>
+              <th>Email Id</th>
+              <th>Password</th>
+            </tr>
+            <tr>
+              <td>{{ email }}</td>
+              <td>{{ password }}</td> 
+            </tr>
+          </table> -->
+    </div>
+</div>

@@ -25,7 +25,8 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/global.scss"
             ],
             "scripts": []
           },
@@ -87,12 +88,17 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              "src/global.scss",
+              "assets/styles/global.css"
             ],
             "scripts": []
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "9b77a3cf-b308-435e-81f7-8f968ca9dd1e"
   }
 }
